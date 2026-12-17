@@ -85,11 +85,11 @@ uint32_t SPI_Open(SPI_T *spi,
             }
             else if(spi == SPI2)
             {
-                CLK->CLKSEL2 = (CLK->CLKSEL2 & (~CLK_CLKSEL3_SPI2SEL_Msk)) | CLK_CLKSEL3_SPI2SEL_PCLK1;
+                CLK->CLKSEL3 = (CLK->CLKSEL3 & (~CLK_CLKSEL3_SPI2SEL_Msk)) | CLK_CLKSEL3_SPI2SEL_PCLK1;
             }
             else
             {
-                CLK->CLKSEL2 = (CLK->CLKSEL2 & (~CLK_CLKSEL3_SPI3SEL_Msk)) | CLK_CLKSEL3_SPI3SEL_PCLK0;
+                CLK->CLKSEL3 = (CLK->CLKSEL3 & (~CLK_CLKSEL3_SPI3SEL_Msk)) | CLK_CLKSEL3_SPI3SEL_PCLK0;
             }
         }
 
@@ -136,15 +136,15 @@ uint32_t SPI_Open(SPI_T *spi,
         }
         else if(spi == SPI2)
         {
-            if((CLK->CLKSEL2 & CLK_CLKSEL3_SPI2SEL_Msk) == CLK_CLKSEL3_SPI2SEL_HXT)
+            if((CLK->CLKSEL3 & CLK_CLKSEL3_SPI2SEL_Msk) == CLK_CLKSEL3_SPI2SEL_HXT)
             {
                 u32ClkSrc = __HXT; /* Clock source is HXT */
             }
-            else if((CLK->CLKSEL2 & CLK_CLKSEL3_SPI2SEL_Msk) == CLK_CLKSEL3_SPI2SEL_PLL)
+            else if((CLK->CLKSEL3 & CLK_CLKSEL3_SPI2SEL_Msk) == CLK_CLKSEL3_SPI2SEL_PLL)
             {
                 u32ClkSrc = CLK_GetPLLClockFreq(); /* Clock source is PLL */
             }
-            else if((CLK->CLKSEL2 & CLK_CLKSEL3_SPI2SEL_Msk) == CLK_CLKSEL3_SPI2SEL_PCLK1)
+            else if((CLK->CLKSEL3 & CLK_CLKSEL3_SPI2SEL_Msk) == CLK_CLKSEL3_SPI2SEL_PCLK1)
             {
                 u32ClkSrc = CLK_GetPCLK1Freq();
             }
@@ -155,15 +155,15 @@ uint32_t SPI_Open(SPI_T *spi,
         }
         else
         {
-            if((CLK->CLKSEL2 & CLK_CLKSEL3_SPI3SEL_Msk) == CLK_CLKSEL3_SPI3SEL_HXT)
+            if((CLK->CLKSEL3 & CLK_CLKSEL3_SPI3SEL_Msk) == CLK_CLKSEL3_SPI3SEL_HXT)
             {
                 u32ClkSrc = __HXT; /* Clock source is HXT */
             }
-            else if((CLK->CLKSEL2 & CLK_CLKSEL3_SPI3SEL_Msk) == CLK_CLKSEL3_SPI3SEL_PLL)
+            else if((CLK->CLKSEL3 & CLK_CLKSEL3_SPI3SEL_Msk) == CLK_CLKSEL3_SPI3SEL_PLL)
             {
                 u32ClkSrc = CLK_GetPLLClockFreq(); /* Clock source is PLL */
             }
-            else if((CLK->CLKSEL2 & CLK_CLKSEL3_SPI3SEL_Msk) == CLK_CLKSEL3_SPI3SEL_PCLK0)
+            else if((CLK->CLKSEL3 & CLK_CLKSEL3_SPI3SEL_Msk) == CLK_CLKSEL3_SPI3SEL_PCLK0)
             {
                 /* Clock source is PCLK0 */
                 u32ClkSrc = CLK_GetPCLK0Freq();
